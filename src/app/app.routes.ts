@@ -11,6 +11,9 @@ export const routes: Routes = [
         path: 'cadastro-clientes', component: CadastroClientes
     },
     {
+        path: 'consulta-clientes', component: ConsultaClientes
+    },
+    {
         path: '', pathMatch: 'full', component: ConsultaClientes
     }
 ];
