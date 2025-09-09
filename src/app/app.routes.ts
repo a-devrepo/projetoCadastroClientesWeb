@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
-import { CadastroClientes } from './components/pages/cadastro-clientes/cadastro-clientes';
+
 import { ConsultaClientes } from './components/pages/consulta-clientes/consulta-clientes';
 import { EdicaoClientes } from './components/pages/edicao-clientes/edicao-clientes';
+import {CadastroClientes} from './components/pages/cadastro-clientes/cadastro-clientes';
 
 export const routes: Routes = [
     {
@@ -14,6 +15,6 @@ export const routes: Routes = [
         path: 'consulta-clientes', component: ConsultaClientes
     },
     {
-        path: '', pathMatch: 'full', component: ConsultaClientes
+        path: '', pathMatch: 'full', component: CadastroClientes
     }
 ];
