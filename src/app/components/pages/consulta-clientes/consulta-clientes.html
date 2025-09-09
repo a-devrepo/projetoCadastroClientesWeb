@@ -1,1 +1,70 @@
-<p>consulta-clientes works!</p>
+<div *ngIf="mensagemSucesso()" class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>{{ mensagemSucesso() }}</strong>
+    <button type="button" class="btn-close" aria-label="Fechar" (click)="mensagemSucesso.set('')"></button>
+</div>
+
+<div *ngIf="mensagemErro()" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <strong>{{ mensagemErro() }}</strong>
+    <button type="button" class="btn-close" aria-label="Fechar" (click)="mensagemErro.set('')"></button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover align-middle shadow-sm">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Data Nascimento</th>
+                <th>Email</th>
+                <th>CPF</th>
+                <th class="text-center">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let cliente of clientes()">
+                <td>{{ cliente.nome}}</td>
+                <td>{{ cliente.dataNascimento | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ cliente.email}}</td>
+                <td>{{ cliente.cpf}}</td>
+                <td class="text-center">
+                    <button class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/editar-clientes', cliente.id]">
+                        Editar
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                        data-bs-target="#confirmarExclusaoModal" (click)="selecionarCliente(cliente)">
+                        Excluir
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5" class="fw-bold">
+                    Total de clientes: {{ clientes().length }}
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+
+<div class="modal fade" id="confirmarExclusaoModal" tabindex="-1" aria-labelledby="confirmarExclusaoLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmarExclusaoLabel">Confirmar Exclusão</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+                Tem certeza de que deseja excluir o cliente
+                <strong>{{ clienteSelecionado?.nome }}</strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" (click)="confirmarExclusao()" data-bs-dismiss="modal">
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
