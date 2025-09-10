@@ -6,7 +6,7 @@ import {CadastroClientes} from './components/pages/cadastro-clientes/cadastro-cl
 
 export const routes: Routes = [
     {
-        path: 'edicao-clientes', component: EdicaoClientes
+        path: 'edicao-clientes/:id', component: EdicaoClientes
     },
     {
         path: 'cadastro-clientes', component: CadastroClientes
