@@ -49,7 +49,7 @@ export class CadastroClientes {
         }
       ,
       error:(e) =>{
-        const message = e.errorData.message || 'Erro desconhecido do servidor';
+        const message = e.error?.data.message || 'Erro desconhecido do servidor';
         this.mensagemErro.set(`Erro: ${message}`);
       }
     }
