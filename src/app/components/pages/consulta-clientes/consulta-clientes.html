@@ -1,3 +1,6 @@
+<h3 class="mb-4">Consulta de Clientes</h3>
+
+
 <div *ngIf="mensagemSucesso()" class="alert alert-success alert-dismissible fade show" role="alert">
     <strong>{{ mensagemSucesso() }}</strong>
     <button type="button" class="btn-close" aria-label="Fechar" (click)="mensagemSucesso.set('')"></button>
@@ -23,8 +26,8 @@
             <tr *ngFor="let cliente of clientes()">
                 <td>{{ cliente.nome}}</td>
                 <td>{{ cliente.dataNascimento | date: 'dd/MM/yyyy' }}</td>
-                <td>{{ cliente.email}}</td>
-                <td>{{ cliente.cpf}}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.cpf | cpf }}</td>
                 <td class="text-center">
                     <button class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/edicao-clientes', cliente.id]">
                         Editar
