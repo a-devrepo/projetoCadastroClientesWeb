@@ -1,3 +1,5 @@
+<h3 class="mb-4">Cadastro de Cliente</h3>
+
 <div *ngIf="mensagemSucesso()" class="alert alert-success alert-dismissible fade show" role="alert">
     <strong>{{ mensagemSucesso() }}</strong>
     <button type="button" class="btn-close" aria-label="Fechar" (click)="mensagemSucesso.set('')"></button>
@@ -7,6 +9,7 @@
     <strong>{{ mensagemErro() }}</strong>
     <button type="button" class="btn-close" aria-label="Fechar" (click)="mensagemErro.set('')"></button>
 </div>
+
 <form [formGroup]="formCadastro" (ngSubmit)="onSubmit()">
     <div class="row">
         <div class="col-md-6">
@@ -16,54 +19,42 @@
                 <label for="nome" class="form-label">Nome</label>
                 <input type="text" formControlName="nome" class="form-control" placeholder="Digite o nome do cliente" />
                 <div class="text-danger" *ngIf="formCadastro.get('nome')?.touched">
-                    <span *ngIf="formCadastro.get('nome')?.hasError('required')">
-                        O nome é obrigatório.
-                    </span>
-                    <span *ngIf="formCadastro.get('nome')?.hasError('minlength')">
-                        O nome deve ter no mínimo 8 caracteres.
-                    </span>
-                    <span *ngIf="formCadastro.get('nome')?.hasError('maxlength')">
-                        O nome deve ter no máximo 100 caracteres.
-                    </span>
+                    <span *ngIf="formCadastro.get('nome')?.hasError('required')">O nome é obrigatório.</span>
+                    <span *ngIf="formCadastro.get('nome')?.hasError('minlength')">O nome deve ter no mínimo 8
+                        caracteres.</span>
+                    <span *ngIf="formCadastro.get('nome')?.hasError('maxlength')">O nome deve ter no máximo 100
+                        caracteres.</span>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-6 mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="text" formControlName="email" class="form-control" placeholder="Digite o email" />
-                    <div class="text-danger" *ngIf="formCadastro.get('email')?.touched">
-                        <span *ngIf="formCadastro.get('email')?.hasError('required')">
-                            O email é obrigatório.
-                        </span>
-                        <span *ngIf="formCadastro.get('email')?.hasError('email')">
-                            Por favor, insira um email válido.
-                        </span>
-                    </div>
-                </div>
-
-                <div class="col-md-6 mb-3">
-                    <label for="cpf" class="form-label">CPF</label>
-                    <input type="text" formControlName="cpf" class="form-control" placeholder="Digite o CPF" />
-                    <div class="text-danger" *ngIf="formCadastro.get('cpf')?.touched">
-                        <span *ngIf="formCadastro.get('cpf')?.hasError('required')">
-                            O CPF é obrigatório.
-                        </span>
-                        <span
-                            *ngIf="formCadastro.get('cpf')?.hasError('minlength') || formCadastro.get('cpf')?.hasError('maxlength')">
-                            O CPF deve ter exatamente 11 dígitos.
-                        </span>
-                    </div>
+            <div class="col-md-6 mb-3" style="max-width: 300px;">
+                <label for="email" class="form-label">Email</label>
+                <input type="text" formControlName="email" class="form-control form-control-sm"
+                    placeholder="Digite o email" />
+                <div class="text-danger" *ngIf="formCadastro.get('email')?.touched">
+                    <span *ngIf="formCadastro.get('email')?.hasError('required')">O email é obrigatório.</span>
+                    <span *ngIf="formCadastro.get('email')?.hasError('email')">Insira um email válido.</span>
                 </div>
             </div>
 
-            <div class="mb-3">
+            <div class="col-md-6 mb-3" style="max-width: 200px;">
+                <label for="cpf" class="form-label">CPF</label>
+                <input type="text" formControlName="cpf" class="form-control form-control-sm"
+                    placeholder="Digite o CPF" />
+                <div class="text-danger" *ngIf="formCadastro.get('cpf')?.touched">
+                    <span *ngIf="formCadastro.get('cpf')?.hasError('required')">O CPF é obrigatório.</span>
+                    <span
+                        *ngIf="formCadastro.get('cpf')?.hasError('minlength') || formCadastro.get('cpf')?.hasError('maxlength')">O
+                        CPF deve ter 11 dígitos.</span>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3" style="max-width: 200px;">
                 <label for="dataNascimento" class="form-label">Data de Nascimento</label>
-                <input type="date" formControlName="dataNascimento" class="form-control" />
+                <input type="date" formControlName="dataNascimento" class="form-control form-control-sm" />
                 <div class="text-danger" *ngIf="formCadastro.get('dataNascimento')?.touched">
-                    <span *ngIf="formCadastro.get('dataNascimento')?.hasError('required')">
-                        A data de nascimento é obrigatória.
-                    </span>
+                    <span *ngIf="formCadastro.get('dataNascimento')?.hasError('required')">A data de nascimento é
+                        obrigatória.</span>
                 </div>
             </div>
         </div>
@@ -73,82 +64,46 @@
 
             <div class="mb-3">
                 <label for="logradouro" class="form-label">Logradouro</label>
-                <input type="text" formControlName="logradouro" class="form-control"
+                <input type="text" formControlName="logradouro" class="form-control form-control-sm"
                     placeholder="Digite o logradouro" />
-                <div class="text-danger" *ngIf="formCadastro.get('endereco.logradouro')?.touched">
-                    <span *ngIf="formCadastro.get('endereco.logradouro')?.hasError('required')">
-                        O logradouro é obrigatório.
-                    </span>
-                </div>
             </div>
 
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <label for="numero" class="form-label">Número</label>
-                    <input type="text" formControlName="numero" class="form-control" placeholder="Nº" />
-                    <div class="text-danger" *ngIf="formCadastro.get('endereco.numero')?.touched">
-                        <span *ngIf="formCadastro.get('endereco.numero')?.hasError('required')">
-                            O número é obrigatório.
-                        </span>
-                    </div>
+                    <input type="text" formControlName="numero" class="form-control form-control-sm" placeholder="Nº" />
                 </div>
 
                 <div class="col-md-8 mb-3">
                     <label for="complemento" class="form-label">Complemento</label>
-                    <input type="text" formControlName="complemento" class="form-control"
+                    <input type="text" formControlName="complemento" class="form-control form-control-sm"
                         placeholder="Digite o complemento" />
-                    <div class="text-danger" *ngIf="formCadastro.get('endereco.complemento')?.touched">
-                        <span *ngIf="formCadastro.get('endereco.complemento')?.hasError('required')">
-                            O complemento é obrigatório.
-                        </span>
-                    </div>
                 </div>
             </div>
 
             <div class="mb-3">
                 <label for="bairro" class="form-label">Bairro</label>
-                <input type="text" formControlName="bairro" class="form-control" placeholder="Digite o bairro" />
-                <div class="text-danger" *ngIf="formCadastro.get('endereco.bairro')?.touched">
-                    <span *ngIf="formCadastro.get('endereco.bairro')?.hasError('required')">
-                        O bairro é obrigatório.
-                    </span>
-                </div>
+                <input type="text" formControlName="bairro" class="form-control form-control-sm"
+                    placeholder="Digite o bairro" />
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label for="cidade" class="form-label">Cidade</label>
-                    <input type="text" formControlName="cidade" class="form-control" placeholder="Digite a cidade" />
-                    <div class="text-danger" *ngIf="formCadastro.get('endereco.cidade')?.touched">
-                        <span *ngIf="formCadastro.get('endereco.cidade')?.hasError('required')">
-                            A cidade é obrigatória.
-                        </span>
-                    </div>
+                    <input type="text" formControlName="cidade" class="form-control form-control-sm"
+                        placeholder="Digite a cidade" />
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label for="uf" class="form-label">UF</label>
-                    <input type="text" formControlName="uf" class="form-control" placeholder="UF" maxlength="2" />
-                    <div class="text-danger" *ngIf="formCadastro.get('endereco.uf')?.touched">
-                        <span *ngIf="formCadastro.get('endereco.uf')?.hasError('required')">
-                            A UF é obrigatória.
-                        </span>
-                        <span
-                            *ngIf="formCadastro.get('endereco.uf')?.hasError('minlength') || formCadastro.get('endereco.uf')?.hasError('maxlength')">
-                            A UF deve ter exatamente 2 letras.
-                        </span>
-                    </div>
+                    <input type="text" formControlName="uf" class="form-control form-control-sm" maxlength="2"
+                        placeholder="UF" />
                 </div>
 
                 <div class="col-md-3 mb-3">
                     <label for="cep" class="form-label">CEP</label>
-                    <input type="text" formControlName="cep" class="form-control" placeholder="Digite o CEP"
-                        maxlength="8" />
-                    <div class="text-danger" *ngIf="formCadastro.get('endereco.cep')?.touched">
-                        <span *ngIf="formCadastro.get('endereco.cep')?.hasError('required')">
-                            O CEP é obrigatório.
-                        </span>
-                    </div>
+                    <input type="text" formControlName="cep" class="form-control form-control-sm" maxlength="8"
+                        placeholder="CEP" />
                 </div>
             </div>
         </div>
