@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { CpfPipe } from '../../shared/pipes/cpf.pipe';
+import { NgxMaskPipe } from 'ngx-mask';
 
 
 @Component({
@@ -11,7 +11,7 @@ import { CpfPipe } from '../../shared/pipes/cpf.pipe';
   imports: [
     CommonModule,
     RouterLink,
-    CpfPipe,
+    NgxMaskPipe,
   ],
   templateUrl: './consulta-clientes.html',
   styleUrl: './consulta-clientes.css'

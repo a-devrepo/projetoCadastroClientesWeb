@@ -27,7 +27,7 @@
                 <td>{{ cliente.nome}}</td>
                 <td>{{ cliente.dataNascimento | date: 'dd/MM/yyyy' }}</td>
                 <td>{{ cliente.email }}</td>
-                <td>{{ cliente.cpf | cpf }}</td>
+                <td>{{ cliente.cpf | mask: '000.000.000-00' }}</td>
                 <td class="text-center">
                     <button class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/edicao-clientes', cliente.id]">
                         Editar
