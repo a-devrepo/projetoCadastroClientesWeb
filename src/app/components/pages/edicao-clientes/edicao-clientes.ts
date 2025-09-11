@@ -4,13 +4,15 @@ import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../../../environments/environment';
+import { NgxMaskDirective } from 'ngx-mask';
 
 @Component({
   selector: 'app-edicao-clientes',
   imports: [
     CommonModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgxMaskDirective
   ],
   templateUrl: './edicao-clientes.html',
   styleUrl: './edicao-clientes.css'
