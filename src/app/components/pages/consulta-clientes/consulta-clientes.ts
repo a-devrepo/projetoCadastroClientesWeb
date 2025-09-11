@@ -54,7 +54,7 @@ confirmarExclusao() {
       this.clienteSelecionado = null;
     },
     error: (e) => {
-      const mensagem = e.error?.message || 'Erro desconhecido do servidor';
+      const mensagem = e.error?.data.message || 'Erro desconhecido do servidor';
       this.mensagemErro.set(`Erro ao excluir: ${mensagem}`);
     }
   });
