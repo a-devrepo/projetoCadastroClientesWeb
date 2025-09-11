@@ -15,7 +15,6 @@ Este projeto é um sistema de gerenciamento de clientes, desenvolvido em **Angul
 ## Tecnologias
 
 * Frontend: Angular 20
-* Backend: Spring Boot
 * Comunicação via API REST
 
 ## Como clonar o projeto
@@ -23,16 +22,16 @@ Este projeto é um sistema de gerenciamento de clientes, desenvolvido em **Angul
 No terminal, execute:
 
 ```bash
-git clone https://github.com/a-devrepo/clientesApi.git
-cd clientesApi
+git clone https://github.com/a-devrepo/projetoCadastroClientesWeb.git
+cd projetoCadastroClientesWeb
 ```
 
-## Executando o projeto frontend
+## Executando o projeto
 
-1. Navegue até a pasta do frontend:
+1. Navegue até a pasta do projeto:
 
 ```bash
-cd frontend
+cd projetoCadastroClientesWeb
 ```
 
 2. Instale as dependências:
