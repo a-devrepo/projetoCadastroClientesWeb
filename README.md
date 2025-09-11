@@ -1,59 +1,55 @@
-# ProjetoCadastroClientesWeb
+# Gerenciador de Clientes
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.4.
+Este projeto é um sistema de gerenciamento de clientes, desenvolvido em **Angular 20** no frontend. Ele permite cadastrar, consultar e editar informações de clientes, se comunicando com uma API backend desenvolvida em Spring Boot.
 
-## Development server
+## Repositório
 
-To start a local development server, run:
+[https://github.com/a-devrepo/clientesApi](https://github.com/a-devrepo/clientesApi)
+
+## Funcionalidades
+
+* Cadastrar novos clientes
+* Consultar clientes existentes
+* Editar informações de clientes
+
+## Tecnologias
+
+* Frontend: Angular 20
+* Backend: Spring Boot
+* Comunicação via API REST
+
+## Como clonar o projeto
+
+No terminal, execute:
+
+```bash
+git clone https://github.com/a-devrepo/clientesApi.git
+cd clientesApi
+```
+
+## Executando o projeto frontend
+
+1. Navegue até a pasta do frontend:
+
+```bash
+cd frontend
+```
+
+2. Instale as dependências:
+
+```bash
+npm install
+```
+
+3. Inicie o servidor de desenvolvimento:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+O frontend será iniciado em `http://localhost:4200`.
 
-## Code scaffolding
+## Observações
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+* Certifique-se de que o backend esteja rodando antes de iniciar o frontend.
+* É possível acessar todas as funcionalidades do sistema através do navegador.
